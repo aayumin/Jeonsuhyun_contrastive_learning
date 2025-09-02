@@ -1,0 +1,11 @@
+Metadata-Version: 2.1
+Name: ljcmp
+Version: 0.1
+Summary: Constrained Motion Planning with Learned Latent Spaces
+Requires-Dist: pytorch_lightning
+Requires-Dist: pyquaternion
+Requires-Dist: torch
+Requires-Dist: matplotlib
+Requires-Dist: scipy
+Requires-Dist: anytree
+Requires-Dist: numpy

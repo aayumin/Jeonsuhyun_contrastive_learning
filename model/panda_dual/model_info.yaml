@@ -1,0 +1,70 @@
+name: panda_dual
+
+x_dim: 14
+z_dim: 8
+l_dim: 6
+
+c_dim: 3 
+
+      # d1   d2   theta
+c_lb: [0.1, 0.04, 0.2]
+c_ub: [0.6, 0.9, 1.571] 
+
+#arm_names: [panda_arm_2, panda_arm_1]
+arm_names: [panda_2_arm, panda_1_arm]
+arm_dofs: [7, 7]
+base_link: base
+#ee_links: [panda_2_hand_tcp, panda_1_hand_tcp]
+ee_links: [panda_2_hand, panda_1_hand]
+
+hand_names: [panda_2_hand, panda_1_hand]
+#hand_names: [panda_hand_2, panda_hand_1]
+hand_joints: [2, 2, 2]
+#hand_joints: [2, 2]   
+
+hand_open: [[0.0325,0.0325],[0.0325,0.0325]]
+hand_closed: [[0.0, 0.0], [0.0, 0.0]]
+
+planning_scene_name: /panda_scene
+
+constraint_model:
+  h_dim: 512
+  # tag: w_tsa
+  # path: weights/constraint_model.pt
+  
+  # tag: w_tsa_beta_0.1
+  # path: weights/V0.5_H512_B0.1_TYH_TSATrue_D10000_1/epoch=4416-val_loss=1.50-val_recon_loss=0.438234.ckpt
+
+  tag: w_tsa_unclustered
+  path: weights/V0.5_H512_B0.1_TYH_TSATrue_D10000_0/epoch=875-val_loss=2.06-val_recon_loss=0.907365.ckpt
+  
+  # tag: wo_tsa_beta_0.1
+  # path: weights/V0.5_H512_B0.1_TYH_TSAFalse_D10000_2/epoch=122-val_loss=1.66-val_recon_loss=1.153734.ckpt
+  
+voxel_validity_model:
+  h_dim: [1024, 1024, 1024]
+  tag: w_tsa
+  path: weights/voxel_validity_model.pt
+  threshold: 0.0
+  voxel_latent_dim: 64
+
+precomputed_roadmap:
+  tag: config_10000_edge_20
+  path: precomputed_roadmaps/config_10000_edge_20/precomputed_roadmap.pkl
+
+precomputed_graph:
+  tag: data_10000
+  path: manifold/data_fixed_10000.npy
+
+planning:
+  # alpha: 5.712152171977594
+  alpha: 2.0
+  max_distance_q: 0.7
+
+  off_manifold_threshold: 3.0
+  qnew_threshold: 1.5
+  p_q_plan: 0.01
+
+hardware:
+  joint_vel_limit: [2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100, 2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100]
+  joint_effort_limit: [87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0, 87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0]

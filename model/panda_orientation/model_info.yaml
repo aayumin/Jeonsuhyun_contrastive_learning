@@ -1,0 +1,64 @@
+name: panda_orientation
+
+x_dim: 7
+z_dim: 5
+c_dim: 0
+
+axis: 0 
+orientation_offset: [[0,0,1], [0,-1,0], [1,0,0]]
+
+arm_name: panda_arm
+base_link: panda_link0
+ee_link: panda_hand_tcp
+
+arm_names: [panda_arm]
+arm_dofs: [7]
+ee_links: [panda_hand_tcp]
+
+hand_names: [panda_hand]
+hand_joints: [2]
+hand_open: [[0.0325,0.0325]]
+hand_closed: [[0.0, 0.0]]
+
+planning_scene_name: /panda_scene
+
+constraint_model:
+  h_dim: 512
+  # tag: w_tsa
+  # path: weights/constraint_model.ckpt
+  tag: w_tsa_beta_0.1
+  path: weights/w_tsa_beta_0.1/constraint_model.pt
+  # path: V0.5_H512_B0.1_TYH_TSATrue_D10000_0/epoch=2010-val_loss=0.95-val_recon_loss=0.175717.ckpt
+
+  # tag: wo_tsa_beta_0.1
+  # path: weights/wo_tsa_beta_0.1/constraint_model.pt
+  # path: V0.5_H512_B0.1_TYH_TSAFalse_D10000_0/epoch=1713-val_loss=1.00-val_recon_loss=0.237549.ckpt
+  
+precomputed_graph:
+  tag: data_10000
+  path: manifold/data_fixed_10000.npy
+
+planning:
+  alpha: 5.0
+  # alpha: 1.0
+  max_distance_q: 0.5
+  off_manifold_threshold: 1.5
+  qnew_threshold: 1.0
+  p_q_plan: 0.001
+
+voxel_validity_model:
+  h_dim: [1024, 1024, 1024]
+  # tag: w_tsa
+  # path: weights/voxel_validity_model.ckpt
+
+  tag: w_tsa_beta_0.1
+  # path: weights/w_tsa_beta_0.1/voxel_validity_model.pt
+  path: H_[1024, 1024, 1024]_500_w_tsa_beta_0.1_epoch=2010-val_loss=0.95-val_recon_loss=0.175717_1/epoch=446-val_accuracy=0.84.ckpt
+
+  threshold: 0.5
+  voxel_latent_dim: 4
+
+
+hardware:
+  joint_vel_limit: [2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100]
+  joint_effort_limit: [87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0]

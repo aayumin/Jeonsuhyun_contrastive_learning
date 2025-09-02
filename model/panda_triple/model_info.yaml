@@ -1,0 +1,77 @@
+name: panda_triple
+
+x_dim: 21
+z_dim: 9
+l_dim: 12
+
+c_dim: 3
+
+cont_grasp: grasps/ikea_stefan_without_bottom_cont_grasp.yaml
+mesh: package://assembly_knowledge/models/meshes/ikea_stefan_without_bottom.stl
+
+c_lb: [0.2, 0.41, 0.2]
+c_ub: [0.8, 0.78, 0.66]
+
+c_idx: [11, 68, 27]
+c_desc: [panda_top, panda_right, panda_left]
+
+arm_names: [panda_left, panda_right, panda_top]
+arm_dofs: [7, 7, 7]
+base_link: base
+ee_links: [panda_left_hand_tcp, panda_right_hand_tcp, panda_top_hand_tcp]
+
+hand_names: [hand_left, hand_right, hand_top]
+hand_joints: [2, 2, 2]
+hand_open: [[0.0325,0.0325],[0.0325,0.0325] ,[0.0325,0.0325]]
+hand_closed: [[0.0, 0.0], [0.0, 0.0], [0.0, 0.0]]
+
+planning_scene_name: /panda_scene
+
+constraint_model:
+  h_dim: 512
+  tag: w_tsa_beta_0.1
+  path: weights/w_tsa_beta_0.1/constraint_model.pt
+  path: weights/V0.5_H512_B0.1_TYH_TSATrue_D10000_1/epoch=4727-val_loss=1.28-val_recon_loss=0.310920.ckpt
+
+  # tag: w_tsa_beta_0.1_new
+  # path: weights/w_tsa_beta_0.1_new/constraint_model.pt
+  # path: weights/V0.5_H512_B0.1_TYH_TSATrue_D-1_0/epoch=848-val_loss=2.49-val_recon_loss=1.418736.ckpt
+
+  # tag: wo_tsa_beta_0.1
+  # path: weights/wo_tsa_beta_0.1/constraint_model.pt
+  # path: weights/V0.5_H512_B0.1_TYH_TSAFalse_D10000_2/epoch=136-val_loss=1.57-val_recon_loss=1.054377.kpt
+
+voxel_validity_model:
+  h_dim: [1024, 1024, 1024]
+  
+  tag: w_tsa_beta_0.1
+  path: weights/w_tsa_beta_0.1/voxel_validity_model.pt
+  path: weights/H_[1024, 1024, 1024]_500_w_tsa_beta_0.1_constraint_model.pt_1/epoch=227-val_accuracy=0.85.ckpt
+
+  # tag: w_tsa_beta_0.1_new
+  # path: weights/w_tsa_beta_0.1_new/voxel_validity_model.pt
+  # path: weights/H_[1024, 1024, 1024]_500_w_tsa_beta_0.1_new_epoch=848-val_loss=2.49-val_recon_loss=1.418736_1/epoch=138-val_accuracy=0.86.ckpt
+  threshold: 0.5
+  voxel_latent_dim: 4
+
+precomputed_roadmap:
+  tag: config_10000_edge_20
+  path: precomputed_roadmaps/config_10000_edge_20/precomputed_roadmap.pkl
+
+precomputed_graph:
+  tag: data_10000
+  path: manifold/data_10000_fixed_clustered.npy
+
+planning:
+  # max_distance_z: 0.05 
+  alpha: 6.152237453829741
+  max_distance_q: 0.9
+  # max_distance_z: 0.1
+  # max_distance_q: 0.35
+  off_manifold_threshold: 1.5
+  qnew_threshold: 3.5
+  p_q_plan: 0.001
+
+hardware:
+  joint_vel_limit: [2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100, 2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100, 2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100]
+  joint_effort_limit: [87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0, 87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0, 87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0]

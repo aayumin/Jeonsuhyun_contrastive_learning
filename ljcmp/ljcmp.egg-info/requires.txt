@@ -1,0 +1,7 @@
+pytorch_lightning
+pyquaternion
+torch
+matplotlib
+scipy
+anytree
+numpy

@@ -1,0 +1,72 @@
+name: tocabi
+
+x_dim: 16
+z_dim: 10
+l_dim: 6
+
+c_dim: 3 
+
+      # d1   d2   theta
+c_lb: [0.2, 0.05, 0.0]
+c_ub: [0.6, 0.1, 1.571] 
+# base: pelvis -> waist: fixed 
+arm_names: [L_arm, R_arm]
+arm_dofs: [8, 8]
+base_link: base
+ee_links: [L_Wrist2_Link, R_Wrist2_Link]
+
+# hand_names: [R_hand, L_hand]
+# hand_joints: [0, 0]
+# hand_open: [[0.0, 0.0], [0.0,0.0]]
+# hand_closed: [[0.8, 0.8], [0.8, 0.8]]
+
+hand_names: []
+hand_joints: []
+hand_open: []
+hand_closed: []
+
+planning_scene_name: /tocabi_scene
+
+constraint_model:
+  h_dim: 512
+  # tag: w_tsa
+  # path: weights/constraint_model.pt
+  
+  # tag: w_tsa_beta_0.1
+  # path: weights/V0.5_H512_B0.1_TYH_TSATrue_D10000_1/epoch=4416-val_loss=1.50-val_recon_loss=0.438234.ckpt
+
+  tag: w_tsa_unclustered
+  path: weights/V0.5_H512_B0.1_TYH_TSATrue_D_10000_ML-1_0/epoch=836-val_loss=2.75-val_recon_loss=1.195627.ckpt
+  
+  # tag: wo_tsa_beta_0.1
+  # path: weights/V0.5_H512_B0.1_TYH_TSAFalse_D10000_2/epoch=122-val_loss=1.66-val_recon_loss=1.153734.ckpt
+  
+voxel_validity_model:
+  h_dim: [1024, 1024, 1024]
+  tag: w_tsa
+  path: weights/voxel_validity_model.pt
+  threshold: 0.0
+  voxel_latent_dim: 64
+
+precomputed_roadmap:
+  tag: config_10000_edge_20
+  path: precomputed_roadmaps/config_10000_edge_20/precomputed_roadmap.pkl
+
+precomputed_graph:
+  tag: data_10000
+  path: manifold/data_fixed_10000.npy
+
+planning:
+  # alpha: 5.712152171977594
+  alpha: 2.0
+  max_distance_q: 0.7
+
+  off_manifold_threshold: 3.0
+  qnew_threshold: 1.5
+  p_q_plan: 0.01
+
+hardware:
+  joint_names: [L_Shoulder1_Joint, L_Shoulder2_Joint, L_Shoulder3_Joint, L_Armlink_Joint, L_Elbow_Joint, L_Forearm_Joint, L_Wrist1_Joint, L_Wrist2_Joint, 
+                R_Shoulder1_Joint, R_Shoulder2_Joint, R_Shoulder3_Joint, R_Armlink_Joint, R_Elbow_Joint, R_Forearm_Joint, R_Wrist1_Joint, R_Wrist2_Joint]
+  joint_vel_limit: [2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100, 2.1750, 2.1750, 2.1750, 2.1750, 2.6100, 2.6100, 2.6100]
+  joint_effort_limit: [87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0, 87.0, 87.0, 87.0, 87.0, 12.0, 12.0, 12.0]
